@@ -6,6 +6,7 @@ export const portfolioProjects: PortfolioProject[] = [
     slug: "saas-analytics",
     title: "Analytics Dashboard SaaS",
     description: "Real-time analytics platform for data visualization",
+    link: "/",
     shortDescription:
       "A comprehensive analytics platform that processes and visualizes data in real-time, helping businesses make data-driven decisions.",
     category: "SaaS",
@@ -29,10 +30,115 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: "2",
+    slug: "kaizermed",
+    title: "KaizerMed – Medical Ecommerce Platform",
+    description:
+      "Healthcare ecommerce platform for medical equipment and hospital supplies",
+    link: "https://kaizermed.com/",
+    shortDescription:
+      "A modern healthcare ecommerce platform that enables hospitals, healthcare professionals, and medical suppliers to discover, purchase, and manage medical equipment and hospital supplies through a streamlined online shopping experience.",
+    category: "Ecommerce",
+    image: "/portfolio/Kaiz1.png",
+    images: [
+      "/portfolio/Kaiz1.png",
+      "/portfolio/Kaiz2.png",
+      "/portfolio/Kaiz3.png",
+      "/portfolio/Kaiz4.png",
+    ],
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Cloudinary",
+    ],
+    problem:
+      "Healthcare providers needed a convenient and accessible way to source medical equipment, hospital supplies, and healthcare products without relying entirely on traditional offline procurement processes.",
+    solution:
+      "We developed a healthcare ecommerce platform featuring product discovery, category-based navigation, shopping cart management, streamlined checkout, and an administrative dashboard for managing products, categories, customers, and orders. The platform was designed to simplify medical supply purchasing and provide a scalable foundation for future inventory and supplier management capabilities.",
+    results:
+      "Delivered a centralized online shopping experience for medical supplies, simplifying product discovery and order management while establishing a scalable foundation for a complete healthcare commerce ecosystem.",
+    caseStudy: true,
+  },
+
+  {
+    id: "3",
+    slug: "theoncoscope",
+    title: "TheOncoScope – Medical Research & Community Platform",
+    description:
+      "Medical knowledge-sharing and research platform connecting healthcare professionals, researchers, and patients",
+    link: "https://theoncoscope.com/",
+    shortDescription:
+      "A healthcare focused digital platform combining medical publications, research resources, and an interactive professional community where users can ask questions, exchange knowledge, and receive insights from verified medical experts.",
+    category: "Healthcare / SaaS",
+    image: "/portfolio/the1.png",
+    images: [
+      "/portfolio/the1.png",
+      "/portfolio/the2.png",
+      "/portfolio/the3.png",
+      "/portfolio/the4.png",
+      "/portfolio/the5.png",
+    ],
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "React Query",
+      "Tailwind CSS",
+      "Cloudinary",
+    ],
+    problem:
+      "Accessing reliable medical information, connecting with qualified healthcare professionals, and staying updated on oncology research can be challenging. Existing information sources often lack an integrated space for expert-led discussions, medical publications, and collaborative knowledge sharing.",
+    solution:
+      "We developed a medical knowledge and community platform featuring healthcare articles, oncology news, clinical trial resources, and an interactive Q&A forum. Users can ask questions, comment, reply, and vote on discussions, while verified medical experts contribute professional insights. A role-based ranking system helps prioritize contributions from verified experts and healthcare professionals, creating a structured environment for medical knowledge exchange.",
+    results:
+      "Established a centralized digital environment for medical education, research discovery, and expert-led discussions, making it easier for users to access healthcare resources, engage with professionals, and participate in collaborative medical knowledge sharing.",
+    caseStudy: true,
+  },
+
+  {
+    id: "4",
+    slug: "kaizermed-admin",
+    title: "KaizerMed Admin Dashboard",
+    description: "Healthcare ecommerce management and administration dashboard",
+    link: "https://kaizermed.com/",
+    shortDescription:
+      "A centralized admin dashboard that allows administrators to manage medical products, categories, customer orders, and key ecommerce operations.",
+    category: "Admin Dashboard",
+    image: "/portfolio/Kadm1.png",
+    images: [
+      "/portfolio/Kadm1.png",
+      "/portfolio/Kadm2.png",
+      "/portfolio/Kadm3.png",
+    ],
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Chart.js",
+    ],
+    problem:
+      "Managing a healthcare ecommerce store manually can become difficult as product listings, customer orders, categories, and business operations grow. Administrators need a centralized platform to manage these activities efficiently.",
+    solution:
+      "Developed an administrative dashboard with tools for managing medical products, product categories, customer information, and orders. The dashboard also provides business overview statistics and data visualizations to help administrators monitor store activity and manage daily operations.",
+    results:
+      "Created a centralized management system that simplifies ecommerce administration, improves visibility into store operations, and provides a foundation for expanding into inventory and other advanced business management features.",
+    caseStudy: true,
+  },
+  {
+    id: "5",
     slug: "gym-website",
     title: "Fitness Gym Website",
     description:
       "Full featured gym website with membership, community and payment integration",
+    link: "/",
     shortDescription:
       "A modern fitness gym platform with services display, community management, inventory tracking, and seamless checkout experience.",
     category: "Web Development",
@@ -58,12 +164,47 @@ export const portfolioProjects: PortfolioProject[] = [
       "Conversion rate increased by 45%, returning rate skyrocketed, and monthly recurring revenue was 10% away from double.",
     caseStudy: true,
   },
+  {
+    id: "6",
+    slug: "theonscope-admin",
+    title: "TheOncoScope Admin Dashboard",
+    description:
+      "Medical research and healthcare community management dashboard",
+    link: "https://theoncoscope.com/",
+    shortDescription:
+      "An administrative platform for managing medical articles, community questions, expert verification, clinical trial resources, and other healthcare content.",
+    category: "Admin Dashboard",
+    image: "/portfolio/Tadm1.png",
+    images: [
+      "/portfolio/Tadm1.png",
+      "/portfolio/Tadm2.png",
+      "/portfolio/Tadm3.png",
+    ],
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Cloudinary",
+      "Lucide React",
+    ],
+    problem:
+      "A medical knowledge-sharing platform requires proper content moderation, user management, and expert verification to maintain the quality and credibility of its community. Managing these activities without a dedicated administrative system can become challenging.",
+    solution:
+      "Built an admin dashboard with tools for managing users, reviewing expert verification requests, publishing and managing medical articles, overseeing community questions, and organizing healthcare resources such as oncology news and clinical trials. Included content visibility controls and administrative management tools to support platform moderation.",
+    results:
+      "Provided administrators with a centralized workspace to manage platform content, oversee community activities, verify healthcare professionals, and maintain an organized medical knowledge-sharing environment.",
+    caseStudy: true,
+  },
 
   {
-    id: "3",
+    id: "7",
     slug: "mobile-app",
     title: "React Native Mobile App",
     description: "Cross-platform mobile application",
+    link: "/",
     shortDescription:
       "A feature-rich mobile application for iOS and Android with offline support and real-time synchronization.",
     category: "Frontend Engineering",
@@ -84,7 +225,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "The app was downloaded 50K+ times in the first month with a 4.8-star rating on both app stores.",
   },
   {
-    id: "4",
+    id: "8",
     slug: "ai-content-gen",
     title: "AI Content Generation Tool",
     description: "Intelligent content creation platform",
@@ -110,7 +251,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Users report saving an average of 10 hours per week, with 5000+ users currently on the platform.",
   },
   {
-    id: "5",
+    id: "9",
     slug: "api-marketplace",
     title: "API Marketplace",
     description: "Platform for discovering and managing APIs",
@@ -140,7 +281,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "The marketplace now lists 500+ APIs with 20K+ monthly active developers using the platform.",
   },
   {
-    id: "6",
+    id: "10",
     slug: "healthcare-web",
     title: "Healthcare Management Portal",
     description: "HIPAA-compliant patient management system",
@@ -166,7 +307,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Successfully migrated 50,000+ patient records with zero data loss, reducing administrative overhead by 35%.",
   },
   {
-    id: "7",
+    id: "11",
     slug: "token-mining-website",
     title: "Token Mining Website",
     description:

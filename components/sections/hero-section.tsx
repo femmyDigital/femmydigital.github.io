@@ -21,17 +21,20 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.1,
-      delayChildren: 0.2,
+      delayChildren: 0.15,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
@@ -46,29 +49,43 @@ export function HeroSection({
   badges = [],
 }: HeroSectionProps) {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden pt-24">
-      {/* Background elements */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl bg-primary/10" />
+    <section className="relative isolate flex min-h-[85svh] w-full items-center overflow-hidden pt-24">
+      {/* Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.06] via-transparent to-background" />
+
+        <div className="absolute left-1/2 top-0 h-[22rem] w-[22rem] -translate-x-1/2 rounded-full bg-primary/[0.10] blur-[100px] sm:h-[34rem] sm:w-[34rem]" />
+
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
       </div>
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 mx-auto max-w-4xl px-6 py-20 text-center sm:py-24"
+        className="mx-auto w-full max-w-5xl px-5 py-16 text-center sm:px-6 sm:py-24 lg:py-28"
       >
-        {/* Badges */}
+        {subheading && (
+          <motion.p
+            variants={itemVariants}
+            className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-primary sm:text-sm"
+          >
+            {subheading}
+          </motion.p>
+        )}
+
         {badges.length > 0 && (
           <motion.div
             variants={itemVariants}
-            className="mb-6 flex flex-wrap justify-center gap-2"
+            className="mb-8 flex flex-wrap justify-center gap-2"
           >
-            {badges.map((badge, idx) => (
+            {badges.map((badge) => (
               <span
-                key={idx}
-                className="rounded-full bg-primary/10 px-4 py-1 text-xs font-medium text-primary"
+                key={badge}
+                className="rounded-full border border-foreground/10 bg-background/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm sm:text-sm"
               >
                 {badge}
               </span>
@@ -76,51 +93,40 @@ export function HeroSection({
           </motion.div>
         )}
 
-        {/* Subheading */}
-        {subheading && (
-          <motion.p
-            variants={itemVariants}
-            className="mb-4 text-sm font-medium tracking-wider text-primary uppercase"
-          >
-            {subheading}
-          </motion.p>
-        )}
-
-        {/* Main heading */}
         <motion.h1
           variants={itemVariants}
-          className="mb-6 text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl"
+          className="mx-auto mb-6 max-w-4xl text-balance text-4xl font-bold tracking-[-0.04em] text-foreground sm:text-5xl lg:text-6xl"
         >
           {heading}
         </motion.h1>
 
-        {/* Description */}
         <motion.p
           variants={itemVariants}
-          className="mb-8 text-lg text-muted-foreground text-balance max-w-2xl mx-auto"
+          className="mx-auto mb-9 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
         >
           {description}
         </motion.p>
 
-        {/* CTAs */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-col gap-3 sm:flex-row sm:justify-center items-center"
-        >
-          {ctas.map((cta, idx) => (
-            <Link
-              key={idx}
-              href={cta.href}
-              className={`rounded-lg px-6 py-3 font-medium transition-all duration-300 ${
-                cta.variant === "primary"
-                  ? "bg-primary text-primary-foreground hover:opacity-90 hover:shadow-lg hover:shadow-primary/20"
-                  : "border border-foreground/20 text-foreground hover:border-primary/50 hover:bg-primary/5"
-              }`}
-            >
-              {cta.label}
-            </Link>
-          ))}
-        </motion.div>
+        {ctas.length > 0 && (
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center"
+          >
+            {ctas.map((cta) => (
+              <Link
+                key={`${cta.label}-${cta.href}`}
+                href={cta.href}
+                className={`inline-flex min-h-12 items-center justify-center rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                  cta.variant === "primary"
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10 hover:-translate-y-0.5 hover:opacity-90"
+                    : "border border-foreground/15 bg-background/40 text-foreground hover:border-primary/40 hover:bg-primary/[0.04]"
+                }`}
+              >
+                {cta.label}
+              </Link>
+            ))}
+          </motion.div>
+        )}
       </motion.div>
     </section>
   );

@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PortfolioProject } from "@/lib/data/types";
-import { ProjectCard } from "@/components/ui/project-card";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { PortfolioProject } from "@/lib/data/types";
+import { ProjectCard } from "@/components/ui/project-card";
 
 interface FeaturedProjectsProps {
   projects: PortfolioProject[];
@@ -13,76 +13,96 @@ interface FeaturedProjectsProps {
   showViewAll?: boolean;
 }
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export function FeaturedProjects({
   projects,
   title = "Featured Work",
-  description = "A selection of projects we&apos;ve delivered for our clients",
+  description = "A selection of digital products, web applications, and experiments.",
   showViewAll = true,
 }: FeaturedProjectsProps) {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   return (
-    <section className="relative w-full px-6 py-20 sm:py-24">
+    <section className="relative w-full px-5 py-20 sm:px-6 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-12 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.65 }}
+          className="mb-10 flex flex-col gap-5 sm:mb-12 sm:flex-row sm:items-end sm:justify-between"
         >
-          <div>
-            <h2 className="mb-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <div className="max-w-2xl">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary sm:text-sm">
+              Selected Projects
+            </p>
+
+            <h2 className="mb-3 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {title}
             </h2>
+
             {description && (
-              <p className="text-lg text-muted-foreground">{description}</p>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+                {description}
+              </p>
             )}
           </div>
+
           {showViewAll && (
             <Link
               href="/portfolio"
-              className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-foreground/20 px-4 py-2 text-sm font-medium transition-all duration-300 hover:border-primary/50 hover:text-primary"
+              className="group inline-flex min-h-11 w-fit items-center gap-2 rounded-xl border border-foreground/15 px-4 py-2.5 text-sm font-semibold text-foreground transition-all hover:border-primary/40 hover:text-primary"
             >
               View all projects
-              <ArrowRight size={16} />
+              <ArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-1"
+              />
             </Link>
           )}
         </motion.div>
 
-        {/* Projects grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {projects.map((project) => (
-            <motion.div key={project.id} variants={itemVariants}>
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </motion.div>
+        {projects.length > 0 ? (
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {projects.map((project) => (
+              <motion.div key={project.id} variants={itemVariants}>
+                <ProjectCard project={project} />
+              </motion.div>
+            ))}
+          </motion.div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-foreground/15 px-6 py-14 text-center">
+            <p className="text-muted-foreground">
+              Projects will be showcased here soon.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

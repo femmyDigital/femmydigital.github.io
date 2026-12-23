@@ -10,69 +10,83 @@ interface ServicesGridProps {
   description?: string;
 }
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export function ServicesGrid({
   services,
   title = "Our Services",
-  description = "Everything you need to build and scale your digital product",
+  description = "Everything you need to build, launch, and scale your digital product.",
 }: ServicesGridProps) {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   return (
-    <section className="relative w-full px-6 py-20 sm:py-24">
+    <section className="relative w-full px-5 py-20 sm:px-6 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-12 text-center"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.65 }}
+          className="mx-auto mb-10 max-w-2xl text-center sm:mb-12"
         >
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary sm:text-sm">
+            What We Do
+          </p>
+
+          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {title}
           </h2>
+
           {description && (
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="mx-auto max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
               {description}
             </p>
           )}
         </motion.div>
 
-        {/* Services grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid gap-6 lg:grid-cols-3"
-        >
-          {services.map((service, idx) => (
-            <motion.div key={service.id} variants={itemVariants}>
-              <ServiceCard
-                service={service}
-                featured={idx === services.length - 1 && services.length % 2 === 1}
-              />
-            </motion.div>
-          ))}
-        </motion.div>
+        {services.length > 0 ? (
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+          >
+            {services.map((service, idx) => (
+              <motion.div key={service.id} variants={itemVariants}>
+                <ServiceCard
+                  service={service}
+                  featured={
+                    idx === services.length - 1 && services.length % 2 === 1
+                  }
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        ) : (
+          <p className="text-center text-muted-foreground">
+            Services will be listed here soon.
+          </p>
+        )}
       </div>
     </section>
   );
